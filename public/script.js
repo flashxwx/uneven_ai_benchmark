@@ -3,19 +3,27 @@
 
   var translations = {
     en: {
-      title: "Uneven AI Benchmark",
-      description:
-        "An open record of how AI models perform on real tasks — and how that changes across model versions.",
+      pageTitles: {
+        home: "Uneven AI Benchmark",
+        tests: "Tests · Uneven AI Benchmark"
+      },
+      pageDescriptions: {
+        home: "An open record of how AI models perform on real tasks — and how that changes across model versions.",
+        tests:
+          "Individual test records from Uneven AI Benchmark — what the AI was asked to do, how it went, and what it took."
+      },
       skip: "Skip to content",
       switchLabel: "Switch to Chinese",
       toggleText: "中文",
+      navTests: "Tests",
       eyebrow: "An open record of AI performance",
       artTitle: "same AI · different tasks",
       heroTitle:
         'AI is impressive. <span class="highlight">Just not evenly.</span>',
       heroLede:
         "AI models are uneven — great at some tasks, surprisingly shaky at others. Uneven AI Benchmark records how they actually perform, task by task, and how that changes as new model versions come out.",
-      ctaHow: "See how it's tested",
+      ctaTests: "Browse tests",
+      ctaHow: "How it's tested",
       heroNote: "Tests are in progress — data is coming soon.",
       recordTitle: "What we record",
       recordSub: "Just the things that matter, kept simple.",
@@ -39,22 +47,39 @@
       noteTitle: "A friendly heads-up",
       noteText:
         "This is an early, not-so-formal project. Some judgments rely on human opinion — reliable, but not absolute. Please read the results with a little reason. The website is built by AI; all records and checks are done by humans.",
-      footerText: "Built by AI, tested by humans."
+      footerText: "Built by AI, tested by humans.",
+      testsEyebrow: "Test records",
+      testsTitle:
+        'Every test, <span class="highlight">neatly filed.</span>',
+      testsLede:
+        "This is where individual test runs will live: what the AI was asked to do, how it went, and how much it took. The shelf is empty for now — the record format is still being shaped.",
+      emptyTitle: "Nothing on the shelf yet",
+      emptyText:
+        "Once the first tests are done, their records will show up here.",
+      emptyBack: "Back to homepage"
     },
     zh: {
-      title: "Uneven AI Benchmark",
-      description:
-        "一个公开记录：AI 模型在真实任务中的表现如何，以及它们随版本迭代的变化趋势。",
+      pageTitles: {
+        home: "Uneven AI Benchmark",
+        tests: "测试记录 · Uneven AI Benchmark"
+      },
+      pageDescriptions: {
+        home: "一个公开记录：AI 模型在真实任务中的表现如何，以及它们随版本迭代的变化趋势。",
+        tests:
+          "Uneven AI Benchmark 的单次测试记录——AI 被要求做什么、做得如何、花了多少。"
+      },
       skip: "跳到正文",
       switchLabel: "切换到英文",
       toggleText: "English",
+      navTests: "测试记录",
       eyebrow: "一个公开的 AI 表现记录",
       artTitle: "同一个 AI · 不同的任务",
       heroTitle:
         'AI 很厉害，<br><span class="highlight">只是不太均匀。</span>',
       heroLede:
         "AI 模型的能力是参差不齐的——有些任务游刃有余，有些却意外地不太行。Uneven AI Benchmark 记录它们在不同任务上的真实表现，以及随着新版本发布发生的变化。",
-      ctaHow: "看看怎么测试",
+      ctaTests: "看看测试记录",
+      ctaHow: "测试怎么进行",
       heroNote: "测试正在进行中——数据马上就来。",
       recordTitle: "我们记录什么",
       recordSub: "只记重要的，保持简单。",
@@ -75,7 +100,15 @@
       noteTitle: "先说几句",
       noteText:
         "这是一个还不太专业、也不太成熟的早期项目。部分判断依赖人的主观感受——有一定可靠性，但并非绝对，请理性参考。网站由 AI 开发，所有记录与验证均由人类完成。",
-      footerText: "AI 打造，人类测试。"
+      footerText: "AI 打造，人类测试。",
+      testsEyebrow: "测试记录",
+      testsTitle:
+        '每一次测试，<br><span class="highlight">都好好记下来。</span>',
+      testsLede:
+        "这里会放每一次测试的记录：AI 被要求做什么、做得怎么样、花了多少。架子现在还是空的——一条记录里该放些什么，还在慢慢想。",
+      emptyTitle: "架子上还空空如也",
+      emptyText: "等第一批测试完成后，它们的记录就会出现在这里。",
+      emptyBack: "回到主页"
     }
   };
 
@@ -106,10 +139,17 @@
       return;
     }
 
+    var page = document.body.getAttribute("data-page") || "home";
+    var titles = dict.pageTitles || {};
+    var descriptions = dict.pageDescriptions || {};
+
     root.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = dict.title;
+    document.title = titles[page] || titles.home || "Uneven AI Benchmark";
     if (descriptionMeta) {
-      descriptionMeta.setAttribute("content", dict.description);
+      descriptionMeta.setAttribute(
+        "content",
+        descriptions[page] || descriptions.home || ""
+      );
     }
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {

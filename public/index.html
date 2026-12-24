@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
@@ -25,6 +25,7 @@
       </a>
 
       <nav class="header-actions" aria-label="Primary">
+        <a class="nav-link" href="tests.html" data-i18n="navTests">Tests</a>
         <a class="text-link" href="https://github.com/flashxwx/uneven_ai_benchmark" target="_blank" rel="noopener">GitHub</a>
         <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
       </nav>
@@ -41,8 +42,8 @@
           <p class="lede" data-i18n="heroLede">AI models are uneven — great at some tasks, surprisingly shaky at others. Uneven AI Benchmark records how they actually perform, task by task, and how that changes as new model versions come out.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#how" data-i18n="ctaHow">See how it's tested</a>
-            <a class="btn" href="https://github.com/flashxwx/uneven_ai_benchmark" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-primary" href="tests.html" data-i18n="ctaTests">Browse tests</a>
+            <a class="btn" href="#how" data-i18n="ctaHow">How it's tested</a>
           </div>
 
           <p class="hero-note">
