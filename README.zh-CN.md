@@ -29,23 +29,37 @@ AI（以 Transformer 为核心技术）的能力是参差不齐的——它们�
 
 ## 项目状态
 
-🚧 早期阶段：目前仅完成项目构思与仓库初始化，网站尚在规划中。
+🚧 早期阶段：主页、测试记录页、深色模式和本地录入工具已经就绪，测试数据正在开始收集。
 
 ## 本地开发
 
-公开网站放在 `public/` 目录下。用任意静态文件服务器即可预览：
+在仓库根目录启动静态服务器，这样网站和录入工具都能访问：
 
 ```bash
-cd public
 python3 -m http.server 8000
 ```
 
-然后打开 <http://localhost:8000>。
+- 网站：<http://localhost:8000/public/>
+- 录入工具：<http://localhost:8000/admin/>
+
+## 录入工具（仅本地使用）
+
+`admin/` 是一个用来新增和更新测试记录的本地页面，只在你自己电脑上运行，**不会**部署到 GitHub Pages。
+
+1. 按上面的方式启动本地服务器。
+2. 用 Chrome 或 Edge 打开 <http://localhost:8000/admin/>（需要支持 File System Access API）。
+3. 点击 **选择 public/data 文件夹**，选中仓库里的 `public/data` 文件夹，并在浏览器弹窗里允许读写。
+4. 新建或编辑测试，添加模型测试（模型 + 智能体软件）和轮次，然后点 **保存**。
+5. 在终端里 commit 并 push，GitHub Actions 会自动部署更新后的 `public/`。
+
+保存时会写入 `public/data/tests/<test-id>.json`，并更新 `public/data/index.json`。
 
 ## 项目结构
 
 ```text
 public/              公开的终端用户网站（部署到 GitHub Pages）
+  data/              测试记录与 index.json，由录入工具写入
+admin/               仅本地使用的录入工具（不部署）
 .github/workflows/   GitHub Actions 自动部署配置
 ```
 

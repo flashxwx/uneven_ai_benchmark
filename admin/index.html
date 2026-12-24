@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uneven AI Benchmark · 本地录入</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <svg class="admin-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#ffd6c9"/>
+          <rect x="7" y="15" width="4.5" height="10" rx="2.25" fill="#ff8e7a"/>
+          <rect x="13.75" y="7" width="4.5" height="18" rx="2.25" fill="#5fc9a3"/>
+          <rect x="20.5" y="18" width="4.5" height="7" rx="2.25" fill="#6fb8ef"/>
+        </svg>
+        <div class="admin-brand-text">
+          <strong>Uneven AI Benchmark</strong>
+          <span>本地录入工具 · 只在你的电脑上运行</span>
+        </div>
+      </div>
+      <div class="conn-area">
+        <span id="conn-status" class="status-pill status-off">未连接</span>
+        <button id="connect-btn" class="btn btn-ghost btn-sm" type="button" hidden>选择 public/data 文件夹</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Welcome -->
+    <section id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="welcome-icon" aria-hidden="true">🗂️</div>
+        <h1>先连接资料文件夹</h1>
+        <p class="welcome-lead">
+          这里填写和修改测试记录，内容会直接写进仓库里的 <code>public/data</code> 文件夹。
+          写完之后用 Git 提交并推送，网站就会更新。
+        </p>
+        <ol class="welcome-steps">
+          <li>在仓库根目录运行 <code>python3 -m http.server 8000</code></li>
+          <li>用 <strong>Chrome</strong> 或 <strong>Edge</strong> 打开 <code>http://localhost:8000/admin/</code></li>
+          <li>点击下面的按钮，选择仓库里的 <code>public/data</code> 文件夹</li>
+        </ol>
+        <button id="connect-btn-welcome" class="btn btn-primary btn-lg" type="button">选择 public/data 文件夹</button>
+        <p id="welcome-msg" class="welcome-msg" hidden></p>
+        <p class="welcome-note">数据只保存在你的本地仓库里，这个页面不会被发布到网站。</p>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <div id="workspace" class="workspace" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h2>测试列表</h2>
+          <button id="new-btn" class="btn btn-primary btn-sm" type="button">＋ 新建测试</button>
+        </div>
+        <ul id="test-list" class="test-list"></ul>
+        <p class="sidebar-hint">修改后记得点「保存」，再到终端里 <code>git add / commit / push</code>。</p>
+      </aside>
+      <section id="editor" class="editor" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>

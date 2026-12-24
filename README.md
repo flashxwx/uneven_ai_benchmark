@@ -29,23 +29,37 @@ AI systems built on the Transformer architecture are uneven in their capabilitie
 
 ## Project Status
 
-🚧 Early stage: only the project idea and repository initialization are done; the website is still being planned.
+🚧 Early stage: the homepage, tests pages, dark mode, and the local admin tool are in place. Test records are just starting to be collected.
 
 ## Local Development
 
-The public website lives in `public/`. Preview it locally with any static file server:
+Serve the repository root so both the public site and the admin tool are available:
 
 ```bash
-cd public
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+- Website: <http://localhost:8000/public/>
+- Admin tool: <http://localhost:8000/admin/>
+
+## Admin Tool (Local Only)
+
+`admin/` is a data-entry page for adding and updating tests. It runs only on your own machine and is **not** deployed to GitHub Pages.
+
+1. Run the local server above.
+2. Open <http://localhost:8000/admin/> in Chrome or Edge (File System Access API is required).
+3. Click **选择 public/data 文件夹** and pick the repo's `public/data` folder. The browser will ask for read/write permission.
+4. Create or edit a test, add runs (model + agent) and rounds, then click **保存**.
+5. Commit and push the changes; the GitHub Actions workflow deploys the updated `public/`.
+
+Saving writes `public/data/tests/<test-id>.json` and updates `public/data/index.json`.
 
 ## Project Structure
 
 ```text
 public/              Public end-user website (deployed to GitHub Pages)
+  data/              Test records and index.json, written by the admin tool
+admin/               Local-only data entry tool (not deployed)
 .github/workflows/   GitHub Actions deployment workflow
 ```
 
