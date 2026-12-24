@@ -33,7 +33,21 @@ AI systems built on the Transformer architecture are uneven in their capabilitie
 
 ## Local Development
 
-To be added once the website is implemented.
+The public website lives in `public/`. Preview it locally with any static file server:
+
+```bash
+cd public
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+## Project Structure
+
+```text
+public/              Public end-user website (deployed to GitHub Pages)
+.github/workflows/   GitHub Actions deployment workflow
+```
 
 ## License
 

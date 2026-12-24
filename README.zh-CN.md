@@ -33,7 +33,21 @@ AI（以 Transformer 为核心技术）的能力是参差不齐的——它们�
 
 ## 本地开发
 
-待网站实现后补充。
+公开网站放在 `public/` 目录下。用任意静态文件服务器即可预览：
+
+```bash
+cd public
+python3 -m http.server 8000
+```
+
+然后打开 <http://localhost:8000>。
+
+## 项目结构
+
+```text
+public/              公开的终端用户网站（部署到 GitHub Pages）
+.github/workflows/   GitHub Actions 自动部署配置
+```
 
 ## 许可证
 
