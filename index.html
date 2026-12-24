@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uneven AI Benchmark</title>
+  <meta name="description" content="An open record of how AI models perform on real tasks — and how that changes across model versions.">
+  <meta name="theme-color" content="#fff8ef">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Uneven AI Benchmark — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#ffd6c9"/>
+          <rect x="7" y="15" width="4.5" height="10" rx="2.25" fill="#ff8e7a"/>
+          <rect x="13.75" y="7" width="4.5" height="18" rx="2.25" fill="#5fc9a3"/>
+          <rect x="20.5" y="18" width="4.5" height="7" rx="2.25" fill="#6fb8ef"/>
+        </svg>
+        <span class="brand-name">Uneven AI Benchmark</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Primary">
+        <a class="text-link" href="https://github.com/flashxwx/uneven_ai_benchmark" target="_blank" rel="noopener">GitHub</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">An open record of AI performance</p>
+          <h1 data-i18n-html="heroTitle">AI is impressive. <span class="highlight">Just not evenly.</span></h1>
+          <p class="lede" data-i18n="heroLede">AI models are uneven — great at some tasks, surprisingly shaky at others. Uneven AI Benchmark records how they actually perform, task by task, and how that changes as new model versions come out.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how" data-i18n="ctaHow">See how it's tested</a>
+            <a class="btn" href="https://github.com/flashxwx/uneven_ai_benchmark" target="_blank" rel="noopener">GitHub</a>
+          </div>
+
+          <p class="hero-note">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="heroNote">Tests are in progress — data is coming soon.</span>
+          </p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card">
+            <div class="art-top">
+              <span class="art-dot"></span>
+              <span class="art-dot"></span>
+              <span class="art-dot"></span>
+              <span class="art-title" data-i18n="artTitle">same AI · different tasks</span>
+            </div>
+            <div class="art-bars">
+              <span class="bar b1"></span>
+              <span class="bar b2"></span>
+              <span class="bar b3"></span>
+              <span class="bar b4"></span>
+              <span class="bar b5"></span>
+            </div>
+            <div class="art-base"></div>
+            <span class="sparkle s1">✦</span>
+            <span class="sparkle s2">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we record -->
+    <section class="section" id="record">
+      <div class="container">
+        <h2 data-i18n="recordTitle">What we record</h2>
+        <p class="section-sub" data-i18n="recordSub">Just the things that matter, kept simple.</p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🎯</span>
+            <h3 data-i18n="card1Title">Task results</h3>
+            <p data-i18n="card1Text">Whether a real goal was actually reached — checked by a human, not just claimed by the AI.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">🪙</span>
+            <h3 data-i18n="card2Title">Token usage</h3>
+            <p data-i18n="card2Text">How many tokens each attempt took, from start to goal.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">📈</span>
+            <h3 data-i18n="card3Title">Version trends</h3>
+            <p data-i18n="card3Text">How the same model changes from one version to the next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it's tested -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2 data-i18n="howTitle">How a test works</h2>
+        <p class="section-sub" data-i18n="howSub">One clear goal, repeated attempts, and a human keeping score.</p>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <p data-i18n="step1">Pick an AI agent and model, then record the whole session as evidence.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <p data-i18n="step2">Give it a clear goal and let it work until it says it's done.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <p data-i18n="step3">Record the token usage, and have a human check how much of the goal was really met.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <p data-i18n="step4">Not fully there yet? Tell the AI what's missing and let it keep going.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">5</span>
+            <p data-i18n="step5">Repeat the check until the goal is met or the test ends.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="section section-note">
+      <div class="container">
+        <aside class="note">
+          <span class="note-icon" aria-hidden="true">🌤️</span>
+          <div>
+            <h2 data-i18n="noteTitle">A friendly heads-up</h2>
+            <p data-i18n="noteText">This is an early, not-so-formal project. Some judgments rely on human opinion — reliable, but not absolute. Please read the results with a little reason. The website is built by AI; all records and checks are done by humans.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Uneven AI Benchmark</p>
+      <p class="footer-text" data-i18n="footerText">Built by AI, tested by humans.</p>
+      <a class="text-link" href="https://github.com/flashxwx/uneven_ai_benchmark" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
