@@ -22,7 +22,9 @@
     newBtn: document.getElementById("new-btn"),
     testList: document.getElementById("test-list"),
     editor: document.getElementById("editor"),
-    toast: document.getElementById("toast")
+    toast: document.getElementById("toast"),
+    themeToggle: document.getElementById("theme-toggle"),
+    themeColorMeta: document.querySelector('meta[name="theme-color"]')
   };
 
   /* ---------- Helpers ---------- */
@@ -959,6 +961,40 @@
       e.returnValue = "";
     }
   });
+
+  /* ---------- Theme ---------- */
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  function updateThemeUi() {
+    var isDark = currentTheme() === "dark";
+    if (els.themeToggle) {
+      var label = isDark ? "切换到浅色模式" : "切换到深色模式";
+      els.themeToggle.setAttribute("aria-label", label);
+      els.themeToggle.setAttribute("title", label);
+      els.themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+    if (els.themeColorMeta) {
+      els.themeColorMeta.setAttribute("content", isDark ? "#17151f" : "#fff8ef");
+    }
+  }
+
+  updateThemeUi();
+  if (els.themeToggle) {
+    els.themeToggle.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      updateThemeUi();
+      try {
+        localStorage.setItem("uab-theme", next);
+      } catch (e) {
+        /* ignore */
+      }
+    });
+  }
 
   /* ---------- Startup checks ---------- */
   if (!window.showDirectoryPicker) {
