@@ -77,7 +77,6 @@
       labelConfig: "Configuration",
       labelEvidence: "Evidence",
       viewEvidence: "View evidence ↗",
-      labelDate: "Date",
       labelTotalTokens: "Total tokens",
       tokensSplit: "{input} in · {output} out",
       labelRounds: "Rounds",
@@ -161,7 +160,6 @@
       labelConfig: "配置说明",
       labelEvidence: "测试证据",
       viewEvidence: "查看证据 ↗",
-      labelDate: "测试日期",
       labelTotalTokens: "Token 总量",
       tokensSplit: "输入 {input} · 输出 {output}",
       labelRounds: "轮次",
@@ -406,9 +404,6 @@
           '">' +
           '<div class="test-card-top">' +
           '<span class="test-badge" aria-hidden="true">🧪</span>' +
-          (item.updatedAt
-            ? '<span class="test-date">' + escapeHtml(String(item.updatedAt).slice(0, 10)) + "</span>"
-            : "") +
           "</div>" +
           '<h2 class="test-card-title">' + escapeHtml(title) + "</h2>" +
           '<p class="test-card-desc">' + escapeHtml(desc) + "</p>" +
@@ -553,10 +548,6 @@
       "</span>" +
       "</header>" +
       '<dl class="run-meta">' +
-      '<div class="run-meta-item">' +
-      '<dt>' + escapeHtml(t("labelDate")) + "</dt>" +
-      "<dd>" + escapeHtml(run.date || "—") + "</dd>" +
-      "</div>" +
       '<div class="run-meta-item">' +
       '<dt>' + escapeHtml(t("labelTotalTokens")) + "</dt>" +
       "<dd><strong>" + formatNumber(totalInput + totalOutput) + "</strong>" +

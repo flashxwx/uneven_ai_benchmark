@@ -943,12 +943,6 @@ svg {
   font-size: 1.25rem;
 }
 
-.test-date {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
 .test-card-title {
   margin-bottom: 8px;
   font-size: 1.25rem;
@@ -1110,7 +1104,7 @@ svg {
 
 .run-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin: 0 0 18px;
   padding: 0;

@@ -314,7 +314,6 @@
       model: "",
       agent: "",
       config: "",
-      date: today(),
       evidenceUrl: "",
       outcome: "",
       outcomeRound: 1,
@@ -599,9 +598,6 @@
       '<input type="text" data-run="' + runIndex +
       '" data-run-field="agent" value="' + esc(run.agent) +
       '" placeholder="例如：OpenCode"></label>' +
-      '<label class="field"><span>测试日期 <em>*</em></span>' +
-      '<input type="date" data-run="' + runIndex +
-      '" data-run-field="date" value="' + esc(run.date) + '"></label>' +
       '<label class="field span-3"><span>配置描述 <em>*</em></span>' +
       '<textarea rows="2" data-run="' + runIndex +
       '" data-run-field="config" placeholder="使用的工具、权限、推理强度、模型参数、其他环境说明……">' +
@@ -711,9 +707,6 @@
       var label = "第 " + (i + 1) + " 个模型测试";
       if (!(run.model || "").trim()) return label + "：请填写 AI 模型";
       if (!(run.agent || "").trim()) return label + "：请填写智能体软件";
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(run.date || "")) {
-        return label + "：请填写测试日期";
-      }
       if (!(run.config || "").trim()) return label + "：请填写配置描述";
       if ((run.evidenceUrl || "").trim() && !/^https?:\/\//i.test(run.evidenceUrl.trim())) {
         return label + "：证据链接需要以 http:// 或 https:// 开头";
@@ -747,7 +740,6 @@
       run.model = (run.model || "").trim();
       run.agent = (run.agent || "").trim();
       run.config = (run.config || "").trim();
-      run.date = (run.date || "").trim();
       run.evidenceUrl = (run.evidenceUrl || "").trim();
       run.rounds.forEach(function (round) {
         round.prompt = (round.prompt || "").trim();
