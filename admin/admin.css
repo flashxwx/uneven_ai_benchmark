@@ -295,6 +295,31 @@ textarea {
   gap: 10px;
 }
 
+.lang-toggle {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42em 0.85em;
+  white-space: nowrap;
+  flex: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.lang-toggle:hover {
+  background: var(--coral-soft);
+  border-color: var(--hover-border);
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
