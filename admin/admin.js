@@ -176,6 +176,28 @@
       });
   }
 
+  function pickerSupportMessage() {
+    if (window.showDirectoryPicker) return "";
+    if (location.protocol === "file:") {
+      return (
+        "看起来你是直接双击打开了 admin/index.html（地址以 file:// 开头）。" +
+        "浏览器只在 http://localhost 或 HTTPS 页面里才允许写入文件夹。" +
+        "请在仓库根目录运行 python3 -m http.server 8000，然后打开 " +
+        "http://localhost:8000/admin/ 再试一次。"
+      );
+    }
+    if (!window.isSecureContext) {
+      return (
+        "当前地址不是安全上下文，浏览器不允许直接写入文件夹。" +
+        "请通过 http://localhost:8000/admin/ 打开本页面。"
+      );
+    }
+    return (
+      "当前浏览器没有提供 File System Access API。" +
+      "请使用电脑版 Chrome 或 Edge，并通过 http://localhost:8000/admin/ 打开本页面。"
+    );
+  }
+
   function connectClick() {
     hideWelcomeMsg();
     var dirPromise;
@@ -195,9 +217,7 @@
         });
     } else {
       if (!window.showDirectoryPicker) {
-        showWelcomeMsg(
-          "当前浏览器不支持直接写入文件夹，请使用电脑版 Chrome 或 Edge 打开本页面。"
-        );
+        showWelcomeMsg(pickerSupportMessage());
         return;
       }
       dirPromise = window.showDirectoryPicker({
@@ -1016,6 +1036,11 @@
       e.returnValue = "";
     }
   });
+
+  /* ---------- Startup checks ---------- */
+  if (!window.showDirectoryPicker) {
+    showWelcomeMsg(pickerSupportMessage());
+  }
 
   /* ---------- Restore remembered folder ---------- */
   idbGet(HANDLE_KEY)
