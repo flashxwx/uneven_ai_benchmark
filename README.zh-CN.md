@@ -37,4 +37,4 @@ AI（以 Transformer 为核心技术）的能力是参差不齐的——它们�
 
 ## 许可证
 
-待定。
+[MIT](LICENSE) © Flash

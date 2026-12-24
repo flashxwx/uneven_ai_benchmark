@@ -37,4 +37,4 @@ To be added once the website is implemented.
 
 ## License
 
-TBD.
+[MIT](LICENSE) © Flash
