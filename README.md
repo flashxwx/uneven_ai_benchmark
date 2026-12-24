@@ -65,4 +65,4 @@ admin/               Local-only data entry tool (not deployed)
 
 ## License
 
-[MIT](LICENSE) © Flash
+[MIT](LICENSE) © flash

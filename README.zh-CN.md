@@ -65,4 +65,4 @@ admin/               仅本地使用的录入工具（不部署）
 
 ## 许可证
 
-[MIT](LICENSE) © Flash
+[MIT](LICENSE) © flash
