@@ -1,10 +1,6 @@
 (function () {
   "use strict";
 
-  var DB_NAME = "uab-admin";
-  var STORE = "handles";
-  var HANDLE_KEY = "dataDir";
-
   var state = {
     dirHandle: null,
     testsDir: null,
@@ -12,8 +8,7 @@
     current: null,
     originalId: null,
     dirty: false,
-    idTouched: true,
-    pendingHandle: null
+    idTouched: true
   };
 
   var els = {
@@ -97,55 +92,6 @@
     els.welcomeMsg.hidden = true;
   }
 
-  /* ---------- IndexedDB (remember folder handle) ---------- */
-  function openDB() {
-    return new Promise(function (resolve, reject) {
-      if (!window.indexedDB) return reject(new Error("no indexedDB"));
-      var req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = function () {
-        if (!req.result.objectStoreNames.contains(STORE)) {
-          req.result.createObjectStore(STORE);
-        }
-      };
-      req.onsuccess = function () {
-        resolve(req.result);
-      };
-      req.onerror = function () {
-        reject(req.error);
-      };
-    });
-  }
-
-  function idbGet(key) {
-    return openDB().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(STORE, "readonly");
-        var req = tx.objectStore(STORE).get(key);
-        req.onsuccess = function () {
-          resolve(req.result || null);
-        };
-        req.onerror = function () {
-          reject(req.error);
-        };
-      });
-    });
-  }
-
-  function idbSet(key, value) {
-    return openDB().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(STORE, "readwrite");
-        tx.objectStore(STORE).put(value, key);
-        tx.oncomplete = function () {
-          resolve();
-        };
-        tx.onerror = function () {
-          reject(tx.error);
-        };
-      });
-    });
-  }
-
   /* ---------- File access ---------- */
   function readJson(dirHandle, name) {
     return dirHandle
@@ -200,33 +146,17 @@
 
   function connectClick() {
     hideWelcomeMsg();
-    var dirPromise;
 
-    if (state.pendingHandle) {
-      dirPromise = state.pendingHandle
-        .queryPermission({ mode: "readwrite" })
-        .then(function (perm) {
-          if (perm === "granted") return state.pendingHandle;
-          return state.pendingHandle.requestPermission({ mode: "readwrite" });
-        })
-        .then(function (perm) {
-          if (perm !== "granted") {
-            throw new Error("没有获得文件夹读写权限，请再点一次按钮并允许访问。");
-          }
-          return state.pendingHandle;
-        });
-    } else {
-      if (!window.showDirectoryPicker) {
-        showWelcomeMsg(pickerSupportMessage());
-        return;
-      }
-      dirPromise = window.showDirectoryPicker({
-        id: "uab-data",
-        mode: "readwrite"
-      });
+    if (!window.showDirectoryPicker) {
+      showWelcomeMsg(pickerSupportMessage());
+      return;
     }
 
-    dirPromise
+    window
+      .showDirectoryPicker({
+        id: "uab-data",
+        mode: "readwrite"
+      })
       .then(function (dir) {
         return connectToDir(dir);
       })
@@ -256,16 +186,17 @@
       })
       .then(function (perm) {
         if (perm === "granted") return perm;
+        if (perm === "denied") return perm;
         return dir.requestPermission({ mode: "readwrite" });
       })
       .then(function (perm) {
         if (perm !== "granted") {
-          throw new Error("需要文件夹的读写权限才能保存记录。");
+          throw new Error(
+            "浏览器没有给这个文件夹读写权限。请再点一次按钮，重新选择 public/data 文件夹并允许访问。"
+          );
         }
         state.dirHandle = dir;
         state.testsDir = testsDir;
-        state.pendingHandle = null;
-        return idbSet(HANDLE_KEY, dir).catch(function () {});
       })
       .then(loadAll)
       .then(function () {
@@ -1033,17 +964,4 @@
   if (!window.showDirectoryPicker) {
     showWelcomeMsg(pickerSupportMessage());
   }
-
-  /* ---------- Restore remembered folder ---------- */
-  idbGet(HANDLE_KEY)
-    .then(function (handle) {
-      if (!handle) return;
-      state.pendingHandle = handle;
-      els.welcomeBtn.textContent = "重新连接 public/data 文件夹";
-      if (els.welcomeNote) {
-        els.welcomeNote.textContent =
-          "已记住上次使用的文件夹，点击按钮并允许访问即可继续。数据只保存在你的本地仓库里。";
-      }
-    })
-    .catch(function () {});
 })();
